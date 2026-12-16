@@ -26,6 +26,8 @@ def validate(text):
     """Hold the line to the gate before anything is written."""
     if not text.strip():
         raise ValueError("entry text is empty")
+    if text != text.strip() or "\t" in text:
+        raise ValueError("entry must have no leading/trailing space or tabs")
     if "\n" in text or "\r" in text:
         raise ValueError("entry must be exactly one line")
     if len(text) > MAX_CHARS:
